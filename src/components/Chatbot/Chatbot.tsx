@@ -31,7 +31,6 @@ const Chatbot: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Background Image Floating Animation
   useEffect(() => {
     if (bgImageRef.current) {
       gsap.to(bgImageRef.current, {
@@ -46,7 +45,6 @@ const Chatbot: React.FC = () => {
     }
   }, []);
 
-  // Staggered Message Animations
   useEffect(() => {
     if (isOpen) {
       scrollToBottom();
@@ -80,7 +78,6 @@ const Chatbot: React.FC = () => {
     }
   }, [messages, isOpen]);
 
-  // Premium Window Entry/Exit Animation
   useEffect(() => {
     if (isOpen) {
       gsap.fromTo(
@@ -119,7 +116,6 @@ const Chatbot: React.FC = () => {
     }
   }, [isOpen]);
 
-  // Magnetic Button Effect
   useEffect(() => {
     const button = buttonRef.current;
     if (!button) return;
