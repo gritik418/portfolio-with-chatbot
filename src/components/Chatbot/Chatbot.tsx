@@ -25,10 +25,26 @@ const Chatbot: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const bgImageRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // Background Image Floating Animation
+  useEffect(() => {
+    if (bgImageRef.current) {
+      gsap.to(bgImageRef.current, {
+        x: "+=20",
+        y: "+=20",
+        rotation: 2,
+        duration: 20,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }
+  }, []);
 
   // Staggered Message Animations
   useEffect(() => {
@@ -193,6 +209,7 @@ const Chatbot: React.FC = () => {
       <div className="chatbot-window" ref={chatWindowRef}>
         {/* New technical background layer */}
         <div className="chatbot-bg-overlay">
+          <div className="chatbot-bg-image" ref={bgImageRef} />
           <div className="chatbot-grid" />
           <div className="chatbot-data-line" />
           <div className="chatbot-data-line" />

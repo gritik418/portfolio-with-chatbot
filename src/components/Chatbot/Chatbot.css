@@ -1,6 +1,6 @@
 .chatbot-container {
   position: fixed;
-  bottom: 7.5rem; /* Slightly adjusted for better visual clearance */
+  bottom: 2rem;
   right: 2rem;
   z-index: 1000;
   display: flex;
@@ -205,7 +205,7 @@
 .message {
   max-width: 85%;
   padding: 1rem 1.4rem;
-  border-radius: 20px;
+  border-radius: 22px;
   font-size: 0.95rem;
   line-height: 1.6;
   position: relative;
@@ -216,7 +216,7 @@
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.05);
   color: #f3f4f6;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
