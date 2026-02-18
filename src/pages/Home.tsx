@@ -4,7 +4,7 @@ import StringElement from "../components/StringElement/StringElement";
 import TechStack from "../components/TechStack/TechStack";
 import Experience from "../components/Experience/Experience";
 import GithubSection from "../components/GithubSection/GithubSection";
-import ScrollToTop from "../components/ScrollToTop/ScrollToTop";
+// import ScrollToTop from "../components/ScrollToTop/ScrollToTop";
 
 const Home = () => {
   return (
@@ -18,7 +18,7 @@ const Home = () => {
         <div className="h-32"></div>
         <Projects />
         <GithubSection />
-        <ScrollToTop />
+        {/* <ScrollToTop /> */}
       </div>
     </div>
   );

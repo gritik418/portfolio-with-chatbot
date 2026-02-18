@@ -191,43 +191,52 @@ const Chatbot: React.FC = () => {
   return (
     <div className="chatbot-container">
       <div className="chatbot-window" ref={chatWindowRef}>
-        <div className="chatbot-header">
-          <h3>Portfolio AI</h3>
-          <button className="close-btn" onClick={() => setIsOpen(false)}>
-            <IoClose />
-          </button>
+        {/* New technical background layer */}
+        <div className="chatbot-bg-overlay">
+          <div className="chatbot-grid" />
+          <div className="chatbot-data-line" />
+          <div className="chatbot-data-line" />
         </div>
-        <div className="chatbot-messages" ref={messagesContainerRef}>
-          {messages.map((msg) => (
-            <div key={msg.id} className={`message ${msg.sender}`}>
-              {msg.text}
-            </div>
-          ))}
-          {isTyping && (
-            <div className="typing-indicator">
-              <div className="typing-dot" />
-              <div className="typing-dot" />
-              <div className="typing-dot" />
-            </div>
-          )}
-          <div ref={messagesEndRef} />
-        </div>
-        <div className="chatbot-input-container">
-          <input
-            type="text"
-            className="chatbot-input"
-            placeholder="Type a message..."
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-          <button
-            className="send-btn"
-            onClick={handleSend}
-            disabled={!inputValue.trim() || isTyping}
-          >
-            <IoSend />
-          </button>
+
+        <div className="chatbot-content">
+          <div className="chatbot-header">
+            <h3>Portfolio AI</h3>
+            <button className="close-btn" onClick={() => setIsOpen(false)}>
+              <IoClose />
+            </button>
+          </div>
+          <div className="chatbot-messages" ref={messagesContainerRef}>
+            {messages.map((msg) => (
+              <div key={msg.id} className={`message ${msg.sender}`}>
+                {msg.text}
+              </div>
+            ))}
+            {isTyping && (
+              <div className="typing-indicator">
+                <div className="typing-dot" />
+                <div className="typing-dot" />
+                <div className="typing-dot" />
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+          <div className="chatbot-input-container">
+            <input
+              type="text"
+              className="chatbot-input"
+              placeholder="Type a message..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+            <button
+              className="send-btn"
+              onClick={handleSend}
+              disabled={!inputValue.trim() || isTyping}
+            >
+              <IoSend />
+            </button>
+          </div>
         </div>
       </div>
       <button
