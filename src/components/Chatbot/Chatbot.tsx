@@ -14,37 +14,46 @@ const Chatbot: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Hi there! I'm your portfolio assistant. How can I help you today?",
+      text: "Hello! 👋 I'm Ritik Gupta's Portfolio Assistant. Ask me anything about his projects, skills, experience, or tech stack, and I'll provide detailed answers!",
       sender: "bot",
     },
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+
   const chatWindowRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Staggered Message Animations
   useEffect(() => {
     if (isOpen) {
       scrollToBottom();
-      // Animate new messages when they are added
       const newMessages = messagesContainerRef.current?.querySelectorAll(
         ".message:not(.animated)",
       );
       if (newMessages && newMessages.length > 0) {
         gsap.fromTo(
           newMessages,
-          { opacity: 0, y: 10, scale: 0.9, transformOrigin: "left bottom" },
+          {
+            opacity: 0,
+            y: 20,
+            scale: 0.8,
+            filter: "blur(10px)",
+            transformOrigin: "right bottom",
+          },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.4,
-            stagger: 0.1,
+            filter: "blur(0px)",
+            duration: 0.5,
+            stagger: 0.15,
             ease: "back.out(1.7)",
             onComplete: () => {
               newMessages.forEach((el) => el.classList.add("animated"));
@@ -55,21 +64,34 @@ const Chatbot: React.FC = () => {
     }
   }, [messages, isOpen]);
 
+  // Premium Window Entry/Exit Animation
   useEffect(() => {
     if (isOpen) {
-      gsap.to(chatWindowRef.current, {
-        visibility: "visible",
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.6,
-        ease: "elastic.out(1, 0.8)",
-      });
+      gsap.fromTo(
+        chatWindowRef.current,
+        {
+          visibility: "visible",
+          opacity: 0,
+          y: 50,
+          scale: 0.5,
+          rotationX: -20,
+          transformOrigin: "bottom right",
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          rotationX: 0,
+          duration: 0.8,
+          ease: "elastic.out(1, 0.75)",
+        },
+      );
     } else {
       gsap.to(chatWindowRef.current, {
         opacity: 0,
         y: 30,
         scale: 0.8,
+        rotationX: 10,
         duration: 0.4,
         ease: "power3.inOut",
         onComplete: () => {
@@ -79,6 +101,60 @@ const Chatbot: React.FC = () => {
         },
       });
     }
+  }, [isOpen]);
+
+  // Magnetic Button Effect
+  useEffect(() => {
+    const button = buttonRef.current;
+    if (!button) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      const distance = Math.sqrt(x * x + y * y);
+      if (distance < 100) {
+        gsap.to(button, {
+          x: x * 0.4,
+          y: y * 0.4,
+          duration: 0.3,
+          ease: "power2.out",
+        });
+      } else {
+        gsap.to(button, {
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: "elastic.out(1, 0.3)",
+        });
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  // 3D Tilt Effect for Window
+  useEffect(() => {
+    const windowEl = chatWindowRef.current;
+    if (!windowEl || !isOpen) return;
+
+    const handleTilt = (e: MouseEvent) => {
+      const rect = windowEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      gsap.to(windowEl, {
+        rotationY: x * 5,
+        rotationX: -y * 5,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    };
+
+    window.addEventListener("mousemove", handleTilt);
+    return () => window.removeEventListener("mousemove", handleTilt);
   }, [isOpen]);
 
   const handleSend = () => {
@@ -94,16 +170,15 @@ const Chatbot: React.FC = () => {
     setInputValue("");
     setIsTyping(true);
 
-    // Mock bot response with a delay to simulate typing
     setTimeout(() => {
       setIsTyping(false);
       const botResponse: Message = {
         id: Date.now() + 1,
-        text: "That sounds interesting! I'm built with React and GSAP for these smooth animations. Feel free to explore the rest of the portfolio!",
+        text: "That's a great question! Ritik is highly proficient in React, Node.js, and modern cloud architectures. He loves creating seamless user experiences just like this one! 🚀",
         sender: "bot",
       };
       setMessages((prev) => [...prev, botResponse]);
-    }, 2000);
+    }, 1800);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -117,7 +192,7 @@ const Chatbot: React.FC = () => {
     <div className="chatbot-container">
       <div className="chatbot-window" ref={chatWindowRef}>
         <div className="chatbot-header">
-          <h3>Chat Assistant</h3>
+          <h3>Portfolio AI</h3>
           <button className="close-btn" onClick={() => setIsOpen(false)}>
             <IoClose />
           </button>
@@ -156,11 +231,12 @@ const Chatbot: React.FC = () => {
         </div>
       </div>
       <button
+        ref={buttonRef}
         className="chatbot-btn"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle Chatbot"
       >
-        {isOpen ? <IoClose size={28} /> : <IoChatbubbleEllipses size={28} />}
+        {isOpen ? <IoClose size={32} /> : <IoChatbubbleEllipses size={32} />}
       </button>
     </div>
   );
